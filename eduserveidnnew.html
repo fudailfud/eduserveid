@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduServe.id — Solusi Cerdas & Terpercaya untuk Tantangan Akademikmu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1E40AF',
+                            royal: '#2563EB',
+                            purple: '#5B1484',
+                            purpleLight: '#7E22CE',
+                            amber: '#F59E0B',
+                            amberHover: '#D97706',
+                            emerald: '#10B981'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 50px -12px rgba(30, 64, 175, 0.08)',
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.05)',
+                        'glow': '0 0 25px rgba(91, 20, 132, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 85% 20%, rgba(126, 34, 206, 0.08) 0%, rgba(37, 99, 235, 0.06) 35%, rgba(248, 250, 252, 1) 70%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563EB 0%, #5B1484 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .floating-anim {
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-100 selection:text-purple-900 overflow-x-hidden">
+
+    <!-- ==================== 1. HEADER & NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo EduServe.id -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Graduation Cap + Book Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-blue-900 leading-none">
+                            eduserve<span class="text-purple-700">.id</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 mt-1 tracking-wide">
+                            Educational Support &amp; Academic Partner
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#layanan" class="hover:text-blue-700 transition-colors">Layanan</a>
+                    <a href="#keunggulan" class="hover:text-blue-700 transition-colors">Keunggulan</a>
+                    <a href="#cara-kerja" class="hover:text-blue-700 transition-colors">Cara Kerja</a>
+                    <a href="#paket-harga" class="hover:text-blue-700 transition-colors font-semibold text-slate-800">Paket Harga</a>
+                    <a href="#faq" class="hover:text-blue-700 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Trigger -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6282335480707?text=Halo%20Admin%20EduServe.id,%20saya%20ingin%20konsultasi%20sekarang%20mengenai%20pendampingan%20tugas/akademik." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Konsultasi Sekarang</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#layanan" class="block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-700">Layanan</a>
+            <a href="#keunggulan" class="block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-700">Keunggulan</a>
+            <a href="#cara-kerja" class="block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-700">Cara Kerja</a>
+            <a href="#paket-harga" class="block px-4 py-2.5 rounded-xl text-blue-700 font-semibold bg-blue-50/60">Paket Harga</a>
+            <a href="#faq" class="block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-700">FAQ</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero-bg pt-10 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-200/60 relative overflow-hidden">
+        <!-- Decorative subtle blur -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copywriting & Stats -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs sm:text-sm font-medium text-slate-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Siaga 24/7 &bull; Ramah Deadliner &amp; Privasi 100% Aman</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-slate-900 leading-[1.12] tracking-tight">
+                        Solusi Cerdas &amp; Terpercaya untuk Setiap 
+                        <span class="gradient-text">Tantangan Akademikmu</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        <strong class="text-purple-800 font-semibold">Hemat, Cepat, Tepat.</strong> Serahkan pendampingan penyusunan <span class="font-medium text-slate-800">Jurnal, Skripsi, Tesis, Editing File, Parafrase, hingga Konsultasi Judul/Penulisan</span> kepada tim tutor berpengalaman di <strong class="text-slate-900">EduServe.id</strong>. 
+                        <span class="inline-block bg-purple-100 text-purple-900 font-semibold px-2.5 py-0.5 rounded-md text-sm mt-1 sm:mt-0">Garansi Revisi!</span>
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#paket-harga" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-700 hover:from-blue-700 hover:to-purple-800 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-blue-600/20 hover:shadow-xl transition-all active:scale-95">
+                            <span>Pesan Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#layanan" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-7 py-4 rounded-2xl border border-slate-200 shadow-xs transition-all">
+                            <span>Lihat Layanan</span>
+                        </a>
+                    </div>
+
+                    <!-- Bottom Divider & Stats -->
+                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-blue-700">3.800+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Tugas Terselesaikan</div>
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-purple-700">4.9/5</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Kepuasan Mahasiswa</div>
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-600">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Kerahasiaan Data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Task Progress Mockup -->
+                <div class="lg:col-span-5 relative">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-soft relative z-10">
+                        <!-- Card Header -->
+                        <div class="flex items-start justify-between gap-3 pb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Status Progres Tugas</h3>
+                                    <p class="text-xs text-slate-500 font-medium">Order #EDU-2026-894</p>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
+                                Selesai Lebih Awal
+                            </span>
+                        </div>
+
+                        <!-- Progress Items List -->
+                        <div class="space-y-3.5 my-5">
+                            <!-- Item 1 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-100/80 text-blue-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-800">Olah Data Regresi SPSS</div>
+                                        <div class="text-xs text-slate-500">Interpretasi Bab 4 &amp; Tabel Lengkap</div>
+                                    </div>
+                                </div>
+                                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 hover:border-amber-200 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-800">Cek Plagiarisme Turnitin</div>
+                                        <div class="text-xs text-slate-500">Skor Similarity: <span class="text-emerald-600 font-bold">8% (Lolos)</span></div>
+                                    </div>
+                                </div>
+                                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 hover:border-purple-200 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="presentation" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-800">Slide Presentasi Sidang</div>
+                                        <div class="text-xs text-slate-500">15 Slide Infografis Modern</div>
+                                    </div>
+                                </div>
+                                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dark Express Card Banner -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-medium">Estimasi Waktu Pengerjaan</div>
+                                <div class="text-sm sm:text-base font-bold text-amber-400 mt-0.5">Express 12 Jam Selesai</div>
+                            </div>
+                            <a href="#paket-harga" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-700 transition-colors">
+                                <span>Cek Tarif</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Floating NDA Badge -->
+                    <div class="floating-anim mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 z-20 bg-white rounded-2xl p-3.5 shadow-xl border border-slate-200/90 flex items-center gap-3 max-w-xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-900">NDA &amp; Privasi Ketat</div>
+                            <div class="text-[11px] text-slate-500 leading-tight mt-0.5">File otomatis dihapus pasca selesai</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION LAYANAN ==================== -->
+    <section id="layanan" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-800 font-semibold text-xs tracking-wide uppercase mb-3">
+                    Layanan Lengkap Akademik
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    Pendampingan Komprehensif untuk Setiap Jenjang Studi
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Mulai dari tugas perkuliahan harian, publikasi jurnal ilmiah, hingga penyusunan Skripsi S1 dan Tesis S2 dengan standar akademik tinggi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">1. Jurnal &amp; Artikel Ilmiah</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Pendampingan penulisan, review jurnal nasional/internasional, serta penyesuaian template SINTA &amp; Scopus.
+                    </p>
+                    <button onclick="openOrderModal('Review Jurnal / Artikel Ilmiah', 'Rp350.000 – Rp550.000')" class="text-xs font-semibold text-blue-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-purple-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">2. Skripsi &amp; Proposal</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Pendampingan penyusunan Proposal (Bab 1–3) hingga Skripsi Lengkap (Bab 1–5) kualitatif, kuantitatif, maupun R&amp;D.
+                    </p>
+                    <button onclick="openOrderModal('Skripsi Lengkap', 'Rp3.000.000 – Rp3.500.000')" class="text-xs font-semibold text-purple-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 (Tesis Highlight) -->
+                <div class="group bg-gradient-to-b from-purple-50/80 to-white rounded-2xl p-6 border-2 border-purple-200 hover:border-purple-500 hover:shadow-glow transition-all relative">
+                    <span class="absolute top-4 right-4 bg-purple-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        Pascasarjana
+                    </span>
+                    <div class="w-12 h-12 rounded-2xl bg-purple-700 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">3. Tesis &amp; Penelitian S2</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Pendampingan riset mendalam tingkat Magister, analisis variabel kompleks, dan kesiapan sidang tesis.
+                    </p>
+                    <button onclick="openOrderModal('Tesis Lengkap (Bab 1–5)', 'Rp4.500.000 – Rp6.000.000')" class="text-xs font-semibold text-purple-800 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Cek Paket Tesis</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-sliders" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">4. Editing File &amp; Formatting</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Perapihan margin, daftar isi/tabel otomatis, sitasi Mendeley/Zotero (APA, IEEE, Chicago) sesuai pedoman kampus.
+                    </p>
+                    <button onclick="openOrderModal('Editing File & Formatting', 'Mulai Rp100.000')" class="text-xs font-semibold text-sky-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-emerald-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">5. Parafrase &amp; Turnitin</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Penurunan skor similarity Turnitin secara manual &amp; natural tanpa merusak makna ilmiah agar lolos batas kampus (&lt;15%).
+                    </p>
+                    <button onclick="openOrderModal('Parafrase & Penurunan Turnitin', 'Mulai Rp100.000')" class="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-amber-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">6. Konsultasi Judul &amp; Penulisan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Brainstorming topik riset terbaru, perumusan masalah, gap penelitian, hingga penyusunan kerangka berpikir.
+                    </p>
+                    <button onclick="openOrderModal('Konsultasi Judul & Penulisan', 'Mulai Rp100.000')" class="text-xs font-semibold text-amber-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-indigo-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">7. PPT &amp; Olah Data Statistik</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Desain slide presentasi sidang profesional serta olah data SPSS, SmartPLS, EViews, NVivo lengkap dengan interpretasi.
+                    </p>
+                    <button onclick="openOrderModal('Presentasi PowerPoint / Olah Data', 'Rp100.000 – Rp300.000')" class="text-xs font-semibold text-indigo-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Service 8: Makalah & Laporan -->
+                <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-rose-300 hover:shadow-card transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">8. Makalah &amp; Studi Kasus</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Penyusunan makalah ilmiah 10–15 halaman, essay kritis, serta laporan praktikum dan analisis studi kasus.
+                    </p>
+                    <button onclick="openOrderModal('Makalah (10–15 halaman)', 'Rp400.000 – Rp500.000')" class="text-xs font-semibold text-rose-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span>Konsultasi Layanan</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SECTION PAKET HARGA / PRICE LIST ==================== -->
+    <section id="paket-harga" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/80 relative overflow-hidden">
+        <!-- Subtle geometric background accent -->
+        <div class="absolute top-0 right-0 w-80 h-80 bg-purple-600/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-slate-900 tracking-tight">
+                    Paket Harga Layanan Kami
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Pilih layanan yang sesuai dengan kebutuhan akademikmu. <strong class="text-slate-900">Transparan, terjangkau, dan bergaransi.</strong>
+                </p>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-7" id="price-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-xs transition-all">
+                        Semua Layanan (8)
+                    </button>
+                    <button data-filter="tugas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-blue-300 transition-all">
+                        Tugas &amp; Jurnal
+                    </button>
+                    <button data-filter="tugas-akhir" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-purple-300 transition-all">
+                        Skripsi &amp; Tesis
+                    </button>
+                    <button data-filter="pendukung" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 transition-all">
+                        Editing &amp; Konsultasi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Price List Rows Container -->
+            <div class="space-y-3.5" id="pricelist-container">
+                
+                <!-- 1. Makalah -->
+                <div data-category="tugas" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Makalah (10–15 halaman)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Referensi jurnal kredibel, struktur rapi &amp; bebas plagiarisme</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            Rp400.000 — Rp500.000
+                        </div>
+                        <button onclick="openOrderModal('Makalah (10–15 halaman)', 'Rp400.000 – Rp500.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Presentasi PowerPoint -->
+                <div data-category="tugas" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-amber-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="presentation" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Presentasi PowerPoint (10–20 slide)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Desain visual modern, infografis ringkas &amp; siap sidang/seminar</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            Rp100.000 — Rp300.000
+                        </div>
+                        <button onclick="openOrderModal('Presentasi PowerPoint (10–20 slide)', 'Rp100.000 – Rp300.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Laporan Praktikum / Studi Kasus -->
+                <div data-category="tugas" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Laporan Praktikum / Studi Kasus</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Analisis data sistematis, pembahasan tajam &amp; kesimpulan akurat</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            Rp150.000 — Rp400.000
+                        </div>
+                        <button onclick="openOrderModal('Laporan Praktikum / Studi Kasus', 'Rp150.000 – Rp400.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Review Jurnal / Artikel Ilmiah -->
+                <div data-category="tugas" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-indigo-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Review Jurnal / Artikel Ilmiah</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Bedah metodologi, gap analisis, serta penyesuaian gaya selingkung jurnal</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            Rp350.000 — Rp550.000
+                        </div>
+                        <button onclick="openOrderModal('Review Jurnal / Artikel Ilmiah', 'Rp350.000 – Rp550.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. Proposal Penelitian / Skripsi -->
+                <div data-category="tugas-akhir" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-amber-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="folder-search" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Proposal Penelitian / Skripsi</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Pendampingan Bab 1–3, instrumen penelitian &amp; persiapan seminar proposal</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                            Rp550.000 — Rp1.000.000
+                        </div>
+                        <button onclick="openOrderModal('Proposal Penelitian / Skripsi', 'Rp550.000 – Rp1.000.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. Skripsi Lengkap (POPULER) -->
+                <div data-category="tugas-akhir" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border-2 border-blue-500/80 shadow-md hover:shadow-lg transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Skripsi Lengkap</h3>
+                                <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                    Populer S1
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">Pendampingan penuh Bab 1–5, olah data, cek Turnitin &amp; garansi revisi dosen</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-extrabold text-blue-800 text-base sm:text-lg">
+                            Rp3.000.000 — Rp3.500.000
+                        </div>
+                        <button onclick="openOrderModal('Skripsi Lengkap', 'Rp3.000.000 – Rp3.500.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. Tesis Lengkap (PASCASARJANA HIGHLIGHT) -->
+                <div data-category="tugas-akhir" class="price-row bg-gradient-to-r from-purple-50/90 via-white to-blue-50/60 rounded-2xl p-4 sm:px-6 sm:py-5 border-2 border-purple-600 shadow-glow hover:shadow-xl transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-purple-700 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Tesis Lengkap (Bab 1–5 / Pendampingan Penuh)</h3>
+                                <span class="bg-purple-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                    Pascasarjana S2
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-0.5">Riset mendalam Magister, analisis statistik lanjutan, bebas plagiarisme &amp; garansi revisi</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-purple-100">
+                        <div class="font-heading font-extrabold text-purple-800 text-base sm:text-lg">
+                            Rp4.500.000 — Rp6.000.000
+                        </div>
+                        <button onclick="openOrderModal('Tesis Lengkap (Bab 1–5 / Pendampingan Penuh)', 'Rp4.500.000 – Rp6.000.000')"
+                                class="bg-gradient-to-r from-purple-700 to-blue-600 hover:from-purple-800 hover:to-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. Editing File, Parafrase & Konsultasi Judul -->
+                <div data-category="pendukung" class="price-row bg-white rounded-2xl p-4 sm:px-6 sm:py-5 border border-slate-200/90 hover:border-emerald-300 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Editing File, Parafrase &amp; Konsultasi Judul</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Perapihan layout/Mendeley, penurunan skor Turnitin, serta brainstorming judul skripsi/tesis</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <div class="font-heading font-bold text-emerald-700 text-base sm:text-lg">
+                            Mulai Rp100.000
+                        </div>
+                        <button onclick="openOrderModal('Editing File, Parafrase & Konsultasi Judul', 'Mulai Rp100.000')"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 shrink-0">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Interactive Quick Cost Estimator & Guarantee Bar -->
+            <div class="mt-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm font-medium text-slate-700">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                        </span>
+                        <span class="font-semibold text-slate-900">Garansi Revisi!</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                        </span>
+                        <span class="font-semibold text-slate-900">Kerahasiaan Data 100%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500">Hubungi Kami:</span>
+                        <a href="https://wa.me/6282335480707" target="_blank" rel="noopener noreferrer" class="font-heading font-bold text-purple-800 hover:text-blue-700 underline decoration-purple-300 underline-offset-4">
+                            082335480707
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kalkulator Estimasi Cepat -->
+            <div class="mt-8 bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold mb-2">
+                            Simulasi Cepat
+                        </span>
+                        <h3 class="font-heading font-bold text-xl sm:text-2xl">Cek Estimasi Biaya &amp; Deadline</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                            Pilih jenis layanan dan tingkat urgensi pengerjaan untuk melihat estimasi tarif sebelum konsultasi dengan admin.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Pilih Layanan</label>
+                            <select id="calc-service" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="Makalah (10–15 halaman)|400000|500000">Makalah (10–15 hal)</option>
+                                <option value="Presentasi PowerPoint|100000|300000">Presentasi PPT</option>
+                                <option value="Laporan Praktikum / Studi Kasus|150000|400000">Laporan / Studi Kasus</option>
+                                <option value="Review Jurnal / Artikel Ilmiah|350000|550000">Review Jurnal</option>
+                                <option value="Proposal Penelitian / Skripsi|550000|1000000">Proposal Skripsi</option>
+                                <option value="Skripsi Lengkap|3000000|3500000">Skripsi Lengkap</option>
+                                <option value="Tesis Lengkap (Bab 1–5)|4500000|6000000">Tesis Lengkap (S2)</option>
+                                <option value="Editing / Parafrase / Konsultasi|100000|250000">Editing / Parafrase</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Kecepatan Pengerjaan</label>
+                            <select id="calc-speed" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="1">Reguler (Standar)</option>
+                                <option value="1.2">Prioritas / Cepat</option>
+                                <option value="1.35">Express Deadliner (12–24 Jam)</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 flex flex-col justify-between">
+                            <span class="text-[11px] text-slate-400">Estimasi Rentang Tarif:</span>
+                            <div id="calc-result" class="font-heading font-bold text-amber-400 text-sm sm:text-base mt-0.5">
+                                Rp400.000 – Rp500.000
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION KEUNGGULAN & CARA KERJA ==================== -->
+    <section id="keunggulan" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Keunggulan -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-xs tracking-wide uppercase mb-3">
+                    Mengapa Memilih EduServe.id?
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    Partner Akademik yang Mengutamakan Kualitas &amp; Privasi
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Hemat, Cepat &amp; Tepat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tarif ramah kantong mahasiswa dengan opsi pengerjaan Express 12 jam selesai tanpa mengurangi ketelitian analisis.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Garansi Revisi!</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kami mendampingi revisi sesuai catatan dosen pembimbing maupun penguji hingga naskah disetujui.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Privasi &amp; NDA 100% Aman</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Identitas klien dan seluruh file penelitian dijaga kerahasiaannya secara ketat serta dihapus otomatis pasca selesai.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Tutor Berpengalaman</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Dikerjakan oleh tim akademisi dan peneliti multidisiplin ilmu yang menguasai metodologi riset &amp; olah data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cara Kerja (4 Langkah Sederhana) -->
+            <div id="cara-kerja" class="scroll-mt-24 bg-slate-50 rounded-3xl p-8 sm:p-12 border border-slate-200/80">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-800 font-semibold text-xs tracking-wide uppercase mb-3">
+                        Alur Pemesanan Mudah
+                    </span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
+                        4 Langkah Sederhana Mulai Pendampingan
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="relative bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-4">
+                            1
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 mb-1.5">Konsultasi &amp; Kirim Detail</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Hubungi admin via WhatsApp, sampaikan kebutuhan tugas/skripsi/tesis, pedoman kampus, dan tenggat waktu.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-9 h-9 rounded-full bg-purple-700 text-white font-heading font-bold text-sm flex items-center justify-center mb-4">
+                            2
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 mb-1.5">Kesepakatan Harga &amp; DP</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tim kami memberikan penawaran harga transparan sesuai kompleksitas. Pengerjaan langsung dimulai setelah konfirmasi DP.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-4">
+                            3
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 mb-1.5">Pengerjaan &amp; Update Progres</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Anda dapat memantau progres pengerjaan secara berkala serta berdiskusi langsung terkait substansi penulisan.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-4">
+                            4
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 mb-1.5">Review &amp; Garansi Revisi</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            File lengkap dikirimkan setelah pelunasan disertai bukti cek Turnitin dan layanan garansi revisi sampai tuntas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SECTION FAQ ==================== -->
+    <section id="faq" class="py-20 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-xs tracking-wide uppercase mb-3">
+                    FAQ
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl text-slate-900">
+                    Pertanyaan yang Sering Diajukan
+                </h2>
+            </div>
+
+            <div class="space-y-3.5" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base">
+                        <span>Apakah ada garansi revisi setelah file dikirimkan?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Ya, tentu! Setiap layanan di EduServe.id dilengkapi <strong>Garansi Revisi</strong> sesuai arahan dan catatan dosen pembimbing atau penguji selama masih berada dalam ruang lingkup judul dan kesepakatan awal.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base">
+                        <span>Bagaimana keamanan data pribadi dan file penelitian saya?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Privasi Anda adalah prioritas utama kami. Kami menerapkan protokol kerahasiaan ketat (NDA), tidak pernah mempublikasikan naskah klien, dan seluruh file akan dihapus permanen dari server tim setelah masa garansi selesai.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base">
+                        <span>Apakah bisa mengerjakan tugas dengan deadline mendesak (Express)?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Bisa! Tim admin dan tutor kami siaga 24/7 untuk membantu kebutuhan <em>deadliner</em>. Untuk makalah, presentasi PPT, editing, parafrase, atau olah data SPSS tersedia layanan Express mulai dari 12–24 jam selesai.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base">
+                        <span>Bagaimana sistem pembayaran untuk paket Skripsi atau Tesis Lengkap?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Untuk paket Skripsi Lengkap (Rp3.000.000 – Rp3.500.000) dan Tesis Lengkap (Rp4.500.000 – Rp6.000.000), pembayaran dapat dilakukan secara bertahap (termin per bab: Bab 1–3 lalu Bab 4–5) sehingga lebih ringan dan aman.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center text-white">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-heading font-extrabold text-xl text-white">eduserve.id</span>
+                            <p class="text-xs text-slate-400">Educational Support &amp; Services</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Hemat, Cepat, Tepat. Mitra pendampingan akademik terpercaya untuk penyusunan Jurnal, Skripsi, Tesis, Editing File, Parafrase, dan Konsultasi Penulisan dengan Garansi Revisi.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#layanan" class="hover:text-white transition-colors">Layanan Akademik</a></li>
+                        <li><a href="#paket-harga" class="hover:text-white transition-colors">Paket Harga &amp; Tesis</a></li>
+                        <li><a href="#keunggulan" class="hover:text-white transition-colors">Keunggulan Kami</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-white transition-colors">Cara Kerja</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Hubungi Kami (24/7)</h4>
+                    <div class="space-y-2.5 text-sm">
+                        <a href="https://wa.me/6282335480707" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>WhatsApp: 082335480707</span>
+                        </a>
+                        <div class="flex items-center gap-2.5 text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+                            <span>Operasional: Siaga 24 Jam / 7 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-slate-400">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i>
+                            <span>Garansi Revisi &amp; Privasi 100% Terjaga</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 EduServe.id — Educational Support &amp; Services. All rights reserved.</p>
+                <p>Hemat, Cepat, Tepat &bull; Garansi Revisi!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6282335480707?text=Halo%20Admin%20EduServe.id,%20saya%20ingin%20bertanya%20tentang%20layanan%20akademik."
+       target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-5 py-3.5 rounded-full shadow-xl shadow-emerald-900/25 hover:scale-105 transition-all">
+        <i data-lucide="message-circle" class="w-5 h-5 fill-white/20"></i>
+        <span>Chat Admin 24/7</span>
+    </a>
+
+    <!-- ==================== INTERACTIVE ORDER MODAL ==================== -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
+            <button id="close-modal" aria-label="Tutup" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Form Pemesanan Cepat</h3>
+                    <p class="text-xs text-slate-500">Terhubung langsung ke WhatsApp Admin (082335480707)</p>
+                </div>
+            </div>
+
+            <form id="order-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Layanan Dipilih</label>
+                    <input type="text" id="modal-service" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Harga</label>
+                    <input type="text" id="modal-price" readonly class="w-full bg-purple-50 border border-purple-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-purple-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama / Jurusan (Opsional)</label>
+                    <input type="text" id="modal-name" placeholder="Contoh: Budi — Manajemen S2" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Target Deadline</label>
+                    <textarea id="modal-notes" rows="2" placeholder="Contoh: Butuh selesai 3 hari lagi, sudah ada judul..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-600"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Kirim Pesanan via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Price List Category Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const priceRows = document.querySelectorAll('.price-row');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-xs');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                // Set active style
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-xs');
+
+                const filter = btn.getAttribute('data-filter');
+                priceRows.forEach(row => {
+                    if (filter === 'all' || row.getAttribute('data-category') === filter) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Quick Cost Calculator
+        const calcService = document.getElementById('calc-service');
+        const calcSpeed = document.getElementById('calc-speed');
+        const calcResult = document.getElementById('calc-result');
+
+        function formatRupiah(num) {
+            return 'Rp' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        function updateCalculator() {
+            const parts = calcService.value.split('|');
+            const minPrice = parseFloat(parts[1]);
+            const maxPrice = parseFloat(parts[2]);
+            const multiplier = parseFloat(calcSpeed.value);
+
+            const estMin = minPrice * multiplier;
+            const estMax = maxPrice * multiplier;
+            calcResult.textContent = `${formatRupiah(estMin)} – ${formatRupiah(estMax)}`;
+        }
+
+        calcService.addEventListener('change', updateCalculator);
+        calcSpeed.addEventListener('change', updateCalculator);
+
+        // 4. Interactive Order Modal & WhatsApp Redirect
+        const orderModal = document.getElementById('order-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalServiceInput = document.getElementById('modal-service');
+        const modalPriceInput = document.getElementById('modal-price');
+        const orderForm = document.getElementById('order-form');
+
+        function openOrderModal(serviceName, priceRange) {
+            modalServiceInput.value = serviceName;
+            modalPriceInput.value = priceRange;
+            orderModal.classList.remove('hidden');
+        }
+
+        closeModalBtn.addEventListener('click', () => {
+            orderModal.classList.add('hidden');
+        });
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                orderModal.classList.add('hidden');
+            }
+        });
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const service = modalServiceInput.value;
+            const price = modalPriceInput.value;
+            const name = document.getElementById('modal-name').value.trim();
+            const notes = document.getElementById('modal-notes').value.trim();
+
+            let message = `Halo Admin *EduServe.id*, saya ingin memesan/konsultasi layanan:\n\n`;
+            message += `• *Layanan:* ${service}\n`;
+            message += `• *Estimasi Harga:* ${price}\n`;
+            if (name) message += `• *Nama/Jurusan:* ${name}\n`;
+            if (notes) message += `• *Catatan/Deadline:* ${notes}\n`;
+            message += `\nMohon info langkah selanjutnya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/6282335480707?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            orderModal.classList.add('hidden');
+        });
+
+        // 5. FAQ Accordion
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('i');
+                const isOpen = !content.classList.contains('hidden');
+
+                // Close all others
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-trigger i').forEach(i => i.classList.remove('rotate-180'));
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
